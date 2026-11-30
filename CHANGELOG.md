@@ -12,3 +12,7 @@
 ## v3 — empty outputs and non-terminating recursion
 - Issue (pilot): an empty output crashed the chain (the API rejects empty messages). Haiku's depth-5 poem chain produced a self-replicating prompt (a quine) that never performed the task.
 - Fix: an empty output is recorded as a collapse (score 0); new `answer_is_prompt` indicator.
+
+## v4 — fix the poem judge
+- Issue: identical 0.82 score at depths 0 and 1 for both models. The judge, capped at 20 tokens, was cut off before writing `SCORE:`, so every poem got 1/10 by default.
+- Fix: 300-token judge, last score occurrence, missing score = NaN rather than 1; judge truncation no longer counts as chain truncation.
