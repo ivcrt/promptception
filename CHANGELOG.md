@@ -20,3 +20,7 @@
 ## v5 — token limit and thinking
 - Issue: chains flagged as truncated although their text was under 700 tokens. Diagnosis: 603 of the 1354 output tokens of a Sonnet call were hidden thinking, which counts toward max_tokens. The v1 run's scores were therefore biased.
 - Fix: 8000-token limit, thinking tokens tracked per chain, new `results_v2.jsonl` file, guard when no results exist.
+
+## v6 — explicit-counter formulation, Sonnet completed
+- Issue: with the nested formulation the depth is never stated. Sonnet succeeds by inventing a counter ("level 2 of 4"), Haiku falls into a quine. The results could stem from the wording rather than from meta-prompting itself.
+- Added: `counter` variant ("you are at level k, write the prompt for level k-1") on Haiku; depths 2 and 4 for Sonnet; main figure comparing the three conditions (score, answers still prompts, thinking).
