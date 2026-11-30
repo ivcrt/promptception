@@ -16,3 +16,7 @@
 ## v4 — fix the poem judge
 - Issue: identical 0.82 score at depths 0 and 1 for both models. The judge, capped at 20 tokens, was cut off before writing `SCORE:`, so every poem got 1/10 by default.
 - Fix: 300-token judge, last score occurrence, missing score = NaN rather than 1; judge truncation no longer counts as chain truncation.
+
+## v5 — token limit and thinking
+- Issue: chains flagged as truncated although their text was under 700 tokens. Diagnosis: 603 of the 1354 output tokens of a Sonnet call were hidden thinking, which counts toward max_tokens. The v1 run's scores were therefore biased.
+- Fix: 8000-token limit, thinking tokens tracked per chain, new `results_v2.jsonl` file, guard when no results exist.
