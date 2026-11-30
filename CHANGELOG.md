@@ -1,0 +1,6 @@
+# Changelog
+
+## v1 — initial protocol
+- 5 automatically scored tasks (math, code, classification, format, poem graded by an LLM judge), depths 0 to 5, Haiku 5.5 and Sonnet 5.5.
+- Nested meta-prompt, temperature 1, 1500-token limit, capped budget, automatic resume.
+- Metrics: score, prompt length, key elements preserved, drift (embeddings), cross-task attractor.
