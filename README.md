@@ -1,4 +1,4 @@
-# Promptception
+# promptception
 
 **At what depth does recursive meta-prompting become counterproductive?**
 
